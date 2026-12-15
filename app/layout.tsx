@@ -131,7 +131,7 @@ export default function RootLayout({
 
         {children}
         <Analytics />
-      </body>
+      <script src="/official-shop.js" defer /></body>
     </html>
   )
 }

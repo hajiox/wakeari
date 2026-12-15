@@ -563,6 +563,20 @@ export default function ChashuLandingPage() {
               ご購入はこちらから
             </h2>
 
+            <a
+              href="https://www.aizubrandhall.com/view/item/000000000277"
+              target="_blank"
+              rel="noopener"
+              data-shop-position="purchase"
+              style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, maxWidth: 850, margin: "16px auto 24px", padding: "15px 20px", borderRadius: 12, background: "#00634c", color: "#fff", lineHeight: 1.55, textAlign: "left", textDecoration: "none" }}
+            >
+              <span>
+                <strong style={{ display: "block", color: "#fff", fontSize: 17 }}>公式オンラインショップで見る</strong>
+                <span style={{ display: "block", color: "#effff9", fontSize: 14 }}>訳ありチャーシュー 800g　冷凍・200g×4パック</span>
+                <small style={{ color: "#effff9", fontSize: 12 }}>公式店の価格・送料はリンク先でご確認ください。</small>
+              </span>
+              <span aria-hidden="true" style={{ fontSize: 23 }}>→</span>
+            </a>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6 max-w-6xl mx-auto">
               {/* Yahoo Shopping */}
               <div className="bg-pink-100 p-4 md:p-6 rounded-lg border border-pink-200">
