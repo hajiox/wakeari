@@ -10,14 +10,13 @@ const _geist = Geist({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "【訳あり800g】ラーメン屋が作る本物のチャーシュー｜送料無料・即日発送｜会津ブランド館",
+  title: "【訳あり800g】ラーメン屋が作る本物のチャーシュー｜冷凍・200g×4パック｜会津ブランド館",
   description: productDescription,
   keywords: [
     "チャーシュー",
     "訳あり",
     "ラーメン",
     "送料無料",
-    "即日発送",
     "会津ブランド館",
     "焼豚",
     "個包装",

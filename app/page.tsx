@@ -181,6 +181,9 @@ export default function ChashuLandingPage() {
         {/* Hero Section - Desktop */}
         <section className="relative w-full hidden md:block">
           <div className="container mx-auto px-4">
+            <p className="mx-auto max-w-5xl bg-sky-50 px-5 py-3 text-center font-medium text-sky-950">
+              即日発送は営業日14時までのご注文が対象です。欠品やセール時などは発送が遅れる場合があります。
+            </p>
             <div className="relative w-full aspect-square max-w-5xl mx-auto">
               <Image
                 src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%E3%83%A1%E3%82%A4%E3%83%B3%E3%83%93%E3%82%B8%E3%83%A5%E3%82%A2%E3%83%AB_%E3%82%A2%E3%83%BC%E3%83%88%E3%83%9C%E3%83%BC%E3%83%89%201-HfGGT3ZbuCXPzGrxl7m3RPEy3BxPSW.jpg"
@@ -210,7 +213,7 @@ export default function ChashuLandingPage() {
             <div className="max-w-4xl mx-auto text-base md:text-lg text-gray-700 leading-relaxed space-y-4">
               <p>形や大きさが不揃いな豚バラチャーシューを、200gずつ4パックに。丼にも炒飯にも、たっぷり使えます。</p>
               <p>
-                当店は実際にラーメン店を営む職人が、店と同じ製法で仕込んだ「本格チャーシュー」をそのままお届けします。手間ひまを惜しまない味を、ぜひご家庭で。送料無料・即日発送。
+                当店は実際にラーメン店を営む職人が、店と同じ製法で仕込んだ「本格チャーシュー」をそのままお届けします。手間ひまを惜しまない味を、ぜひご家庭で。
               </p>
             </div>
           </div>
@@ -496,7 +499,7 @@ export default function ChashuLandingPage() {
         {/* Shipping Info Section */}
         <section className="py-12 md:py-16 bg-gray-50">
           <div className="container mx-auto px-4 max-w-6xl">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 items-center md:grid-cols-2 gap-6">
               <Image
                 src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%E9%80%81%E6%96%99%E7%84%A1%E6%96%99-01-RVo5zhJMiorNckXKcGrwjoekpbfjVO.jpg"
                 alt="送料無料"
@@ -504,13 +507,11 @@ export default function ChashuLandingPage() {
                 height={533}
                 className="w-full h-auto"
               />
-              <Image
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%E5%8D%B3%E6%97%A5%E7%99%BA%E9%80%81-01-gtJlpzGiT6Eu61Evg3nRe7wnxdr8x0.jpg"
-                alt="即日配送"
-                width={800}
-                height={533}
-                className="w-full h-auto"
-              />
+              <div className="space-y-3 border-l-4 border-sky-700 bg-white p-5 text-base leading-relaxed text-gray-800 md:p-6">
+                <h2 className="text-2xl font-bold text-sky-900">冷凍便の発送について</h2>
+                <p>営業日14時までのご注文は原則として当日発送します。欠品やセール時の注文集中により、発送が遅れる場合があります。</p>
+                <p className="font-bold">年末年始の発送予定は各ショップの購入画面でご確認ください。</p>
+              </div>
             </div>
           </div>
         </section>
@@ -673,8 +674,8 @@ export default function ChashuLandingPage() {
                   <p>福島県会津若松市七日町6-15</p>
                   <p>TEL: 0242-25-1441</p>
                   <p>営業時間: 11時〜16時</p>
-                  <p>定休日: 12月31日・1月1日</p>
-                  <p className="text-sm text-gray-400">（年末年始はお休みさせて頂きます）</p>
+                  <p>店舗の定休日は年末年始です。</p>
+                  <p className="text-sm text-gray-300">通販の年末年始の発送予定は各ショップの購入画面でご確認ください。</p>
                 </div>
               </div>
 
