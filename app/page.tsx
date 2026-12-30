@@ -4,9 +4,9 @@ import Image from "next/image"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
 import { Star } from "lucide-react"
-import Script from "next/script"
 import { trackMallClick, trackViewContent } from "@/lib/metaPixel"
 import { useEffect } from "react"
+import { formattedPrice, priceLabel, productDescription, purchaseNotice, shippingNotice } from "@/lib/product"
 
 export default function ChashuLandingPage() {
   // Track ViewContent on page load
@@ -102,8 +102,7 @@ export default function ChashuLandingPage() {
     },
     {
       question: "使用している豚肉の産地と品質は？",
-      answer:
-        "当店のチャーシューは、カナダ産チルド豚バラ肉を使用しています。チルド肉ならではのしっとりとした肉質で、加熱後も柔らかく仕上がりやすいのが特徴です。豚肉特有の臭みが少なく、脂の甘みと赤身の旨みをしっかり感じられます。長年チャーシューを作り続けてきた私たちでも、今回の肉質の違いには正直驚きました。訳あり品ではありますが、味づくりには一切妥協していません。",
+      answer: `${shippingNotice}脂の甘みと赤身の旨みを楽しめるよう、一本ずつ巻いてじっくり煮込んでいます。`,
     },
     {
       question: "解凍方法のおすすめを教えてください。",
@@ -113,7 +112,7 @@ export default function ChashuLandingPage() {
     {
       question: "付属のタレはどんな味ですか？",
       answer:
-        "会津の清酒と本みりんを使った甘辛バランスの良い秘伝ダレです。チャーシューに絡めるのはもちろん、ごはん・炒飯・和え物の味付けにも相性抜群。今だけ無料プレゼント中です。",
+        "会津の清酒と本みりんを使った甘辛い特製たれです。チャーシューに絡めるほか、ご飯や炒飯、和え物の味付けにも使えます。",
     },
   ]
 
@@ -122,21 +121,10 @@ export default function ChashuLandingPage() {
     "@type": "Product",
     name: "訳ありチャーシュー 800g（200g×4個）",
     image: "https://wakeari.aizu-syokubura.com/images/ogp.jpg",
-    description:
-      "ラーメン屋が作る本物のチャーシュー。楽天・Yahoo焼豚部門1位獲得。個包装＋特製タレ付きで送料無料・即日発送。",
+    description: productDescription,
     brand: {
       "@type": "Brand",
       name: "会津ブランド館",
-    },
-    offers: {
-      "@type": "Offer",
-      url: "https://wakeari.aizu-syokubura.com",
-      priceCurrency: "JPY",
-      availability: "https://schema.org/InStock",
-      seller: {
-        "@type": "Organization",
-        name: "会津ブランド館",
-      },
     },
     aggregateRating: {
       "@type": "AggregateRating",
@@ -147,9 +135,11 @@ export default function ChashuLandingPage() {
 
   return (
     <>
-      <Script id="structured-data" type="application/ld+json" strategy="afterInteractive">
-        {JSON.stringify(structuredData)}
-      </Script>
+      <script
+        id="structured-data"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+      />
 
       <div className="min-h-screen bg-white">
         {/* Header Section */}
@@ -168,6 +158,12 @@ export default function ChashuLandingPage() {
             </div>
           </div>
         </header>
+
+        <div className="bg-red-900 px-4 py-4 text-center text-white md:py-5">
+          <p className="mx-auto max-w-4xl text-balance text-base font-bold leading-relaxed md:text-xl">
+            {shippingNotice}
+          </p>
+        </div>
 
         {/* Hero Section - Mobile */}
         <section className="relative w-full block md:hidden">
@@ -208,12 +204,11 @@ export default function ChashuLandingPage() {
             </div>
 
             <h1 className="text-3xl md:text-5xl font-bold mb-6 text-gray-900 leading-tight">
-              ラーメン屋が作る本物のチャーシュー（訳あり）を送料無料でご家庭にお届けします。
+              ラーメン屋が作る本物のチャーシュー（訳あり800g）
             </h1>
 
             <div className="max-w-4xl mx-auto text-base md:text-lg text-gray-700 leading-relaxed space-y-4">
-              <p>ご家庭でラーメンを作る時、いちばん難しいのが"本物のチャーシュー"。</p>
-              <p>スーパーのものはハムのようで満足できない方も多いはず。</p>
+              <p>形や大きさが不揃いな豚バラチャーシューを、200gずつ4パックに。丼にも炒飯にも、たっぷり使えます。</p>
               <p>
                 当店は実際にラーメン店を営む職人が、店と同じ製法で仕込んだ「本格チャーシュー」をそのままお届けします。手間ひまを惜しまない味を、ぜひご家庭で。送料無料・即日発送。
               </p>
@@ -286,22 +281,7 @@ export default function ChashuLandingPage() {
                 </h2>
                 <div className="text-gray-700 leading-relaxed space-y-3">
                   <p>
-                    豚本来の旨みを最も引き出す、<strong>カナダ産チルド豚バラ肉</strong>を使用。
-                  </p>
-                  <p>
-                    当店では商品発売以来、一貫して冷凍の豚バラ肉を使用してきましたが、2026年4月よりカナダ産チルド豚バラ肉へ変更しました。
-                  </p>
-                  <p>
-                    長年チャーシューを作り続けてきた私たちでも、今回の肉質の違いには正直驚きました。
-                  </p>
-                  <p>
-                    しっとりとして柔らかく、豚肉特有の臭みが少ない。
-                  </p>
-                  <p>
-                    脂の甘みと赤身の旨みが自然に広がり、豚肉本来のおいしさをしっかり楽しめる肉質です。
-                  </p>
-                  <p>
-                    その肉質を活かすため、温度管理を徹底しながら一本ずつ丁寧に仕込みます。
+                    豚バラの脂の甘みと赤身の旨みを引き出すため、煮込む温度と時間を丁寧に管理しています。
                   </p>
                   <p>
                     職人が一本ずつ丁寧にタコ糸を巻き、<strong>手仕事ならではの「バラ巻き」製法</strong>で形を整え、じっくりと低温で煮込みます。このとき使用するのは、炭酸を加えた独自の下処理。臭みを抑え、筋繊維をやわらかくほどきながら、しっとりとした食感へと導きます。
@@ -375,7 +355,7 @@ export default function ChashuLandingPage() {
                   <p>必要な分だけ解凍できるので、いつでも作りたての美味しさをお楽しみいただけます。</p>
                   <p>真空冷凍のため、冷凍庫で約1年保存が可能。</p>
                   <p>
-                    さらに今だけ、清酒や本みりんを使用した<strong>特製の秘伝タレ付き</strong>。
+                    清酒と本みりんを使った<strong>特製たれ</strong>を添えてお届けします。
                   </p>
                   <p>チャーシューは空気に触れると風味が落ちるデリケートな食材です。</p>
                   <p>
@@ -499,7 +479,7 @@ export default function ChashuLandingPage() {
                 </h3>
                 <div className="space-y-4 text-gray-800 text-base md:text-lg leading-relaxed">
                   <p>
-                    本商品はカナダ産チルド豚バラ肉を使用しており、部位によって脂身が多く含まれる場合があります。
+                    豚バラ肉の部位によって、脂身の多い部分も入ります。
                   </p>
                   <p>
                     豚バラならではの脂の甘み、しっとり柔らかな食感、濃厚なコクをお楽しみいただける一方で、脂身が苦手な方には合わない場合がございます。
@@ -548,8 +528,9 @@ export default function ChashuLandingPage() {
             </div>
             {/* Price Display */}
             <div className="text-center mt-8">
+              <p className="mb-3 text-base font-bold text-red-900 md:text-xl">{priceLabel}</p>
               <p className="text-4xl md:text-5xl font-bold text-gray-900 mb-2">
-                4,490<span className="text-3xl md:text-4xl">円</span>
+                {formattedPrice}<span className="text-3xl md:text-4xl">円</span>
               </p>
               <p className="text-lg md:text-xl text-gray-600">（税・送料込）</p>
             </div>
@@ -559,9 +540,12 @@ export default function ChashuLandingPage() {
         {/* Purchase Section */}
         <section id="purchase" className="py-8 md:py-16 bg-gray-50">
           <div className="container mx-auto px-4">
-            <h2 className="text-2xl md:text-3xl font-bold text-center mb-8 md:mb-12 text-gray-900">
+            <h2 className="text-2xl md:text-3xl font-bold text-center mb-4 text-gray-900">
               ご購入はこちらから
             </h2>
+            <p className="mx-auto mb-6 max-w-3xl text-balance text-center text-base font-bold leading-relaxed text-red-900">
+              {purchaseNotice}
+            </p>
 
             <a
               href="https://www.aizubrandhall.com/view/item/000000000277"
@@ -602,10 +586,9 @@ export default function ChashuLandingPage() {
                   <p className="text-xs md:text-sm text-gray-600 mb-4">
                     PayPayポイントが貯まる使えるショッピングモールはこちら
                   </p>
-                  <p className="mx-auto mt-3 flex w-full max-w-[280px] flex-col items-center justify-center rounded border border-red-300 bg-white px-3 py-2.5 text-center font-sans text-[0.82rem] font-bold leading-snug text-red-700 shadow-sm">
-  <span>初めて当店をご利用のお客様に</span>
-  <span className="mt-0.5 text-[0.95rem] text-red-800">300円クーポン進呈中！</span>
-</p>
+                  <p className="text-xs md:text-sm text-gray-700">
+                    クーポンの有無や利用条件は各店の商品ページでご確認ください。
+                  </p>
                 </div>
               </div>
 
@@ -633,10 +616,9 @@ export default function ChashuLandingPage() {
                   <p className="text-xs md:text-sm text-gray-600 mb-4">
                     楽天ポイントが使える国内最大級のショッピングモールはこちら
                   </p>
-                  <p className="mx-auto mt-3 flex w-full max-w-[280px] flex-col items-center justify-center rounded border border-red-300 bg-white px-3 py-2.5 text-center font-sans text-[0.82rem] font-bold leading-snug text-red-700 shadow-sm">
-  <span>初めて当店をご利用のお客様に</span>
-  <span className="mt-0.5 text-[0.95rem] text-red-800">300円クーポン進呈中！</span>
-</p>
+                  <p className="text-xs md:text-sm text-gray-700">
+                    クーポンの有無や利用条件は各店の商品ページでご確認ください。
+                  </p>
                 </div>
               </div>
 
