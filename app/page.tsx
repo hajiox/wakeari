@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Star } from "lucide-react"
 import { trackMallClick, trackViewContent } from "@/lib/metaPixel"
 import { useEffect } from "react"
-import { formattedPrice, priceLabel, productDescription, purchaseNotice, shippingNotice } from "@/lib/product"
+import { formattedPrice, priceLabel, priceYen, productDescription, purchaseNotice, shippingNotice } from "@/lib/product"
 
 export default function ChashuLandingPage() {
   // Track ViewContent on page load
@@ -125,6 +125,17 @@ export default function ChashuLandingPage() {
     brand: {
       "@type": "Brand",
       name: "会津ブランド館",
+    },
+    offers: {
+      "@type": "Offer",
+      url: "https://wakeari.aizu-syokubura.com",
+      priceCurrency: "JPY",
+      price: String(priceYen),
+      availability: "https://schema.org/InStock",
+      seller: {
+        "@type": "Organization",
+        name: "会津ブランド館",
+      },
     },
     aggregateRating: {
       "@type": "AggregateRating",

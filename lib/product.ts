@@ -1,4 +1,4 @@
-const priceYen = 4690
+export const priceYen = 4690
 export const formattedPrice = priceYen.toLocaleString("ja-JP")
 export const priceLabel = "2027年出荷分の改定後価格"
 export const purchaseNotice = "実際の販売価格と送料は、各ショップの購入画面でご確認ください。"
